@@ -1,0 +1,817 @@
+/* ========================================== */
+/*           Q U A V A   G P T                */
+/*           التصميم المتكامل                  */
+/* ========================================== */
+
+/* Reset and Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Tajawal', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #0a0f1f;
+    color: #e5e9f0;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* خلفية متحركة ذكية */
+.gradient-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(-45deg, #0a0f1f, #1a1f35, #1e2a47, #0f1a2f);
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+    z-index: -1;
+}
+
+@keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* الحاوية الرئيسية */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ========== الهيدر ========== */
+.header {
+    text-align: center;
+    padding: 20px 0;
+    animation: fadeInDown 0.8s ease;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.logo-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    color: white;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.logo-text {
+    font-size: 3rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.logo-text span {
+    background: linear-gradient(135deg, #ff6b6b, #feca57);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.tagline {
+    color: #a0a8c0;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.tagline i {
+    color: #48bb78;
+    animation: spin 4s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* مؤشر حالة API */
+.api-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(72, 187, 120, 0.2);
+    padding: 5px 15px;
+    border-radius: 50px;
+    margin-top: 10px;
+    font-size: 0.9rem;
+    border: 1px solid #48bb78;
+}
+
+.api-status i {
+    color: #48bb78;
+}
+
+.api-status.offline {
+    background: rgba(245, 101, 101, 0.2);
+    border-color: #f56565;
+}
+
+.api-status.offline i {
+    color: #f56565;
+}
+
+/* ========== منطقة المحادثة ========== */
+.chat-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    margin: 20px 0;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    scroll-behavior: smooth;
+}
+
+/* تنسيق الرسائل */
+.message-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    animation: fadeInUp 0.5s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.user-message-row {
+    flex-direction: row-reverse;
+}
+
+.avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+}
+
+.avatar:hover {
+    transform: scale(1.1);
+}
+
+.bot-avatar {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+.user-avatar {
+    background: linear-gradient(135deg, #ff6b6b, #feca57);
+    color: white;
+    box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+}
+
+.message {
+    max-width: 80%;
+    padding: 15px 20px;
+    border-radius: 20px;
+    line-height: 1.6;
+    font-size: 1rem;
+    word-wrap: break-word;
+    position: relative;
+}
+
+.message p {
+    margin: 0;
+}
+
+.message p:not(:last-child) {
+    margin-bottom: 10px;
+}
+
+/* تنسيق خاص للردود من API */
+.message.api-response {
+    border-right: 4px solid #48bb78;
+}
+
+.message.api-response::before {
+    content: 'API';
+    position: absolute;
+    top: -10px;
+    right: 10px;
+    background: #48bb78;
+    color: white;
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    opacity: 0.8;
+}
+
+.bot-message {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+    border-bottom-left-radius: 5px;
+}
+
+.user-message {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 5px;
+}
+
+/* رسائل الخطأ */
+.error-message {
+    background: rgba(245, 101, 101, 0.2);
+    border: 1px solid #f56565;
+    color: #f56565;
+}
+
+.error-message i {
+    margin-left: 5px;
+}
+
+/* تنسيق الكود */
+.message code {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 2px 5px;
+    border-radius: 5px;
+    font-family: monospace;
+    direction: ltr;
+    display: inline-block;
+}
+
+.message pre {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 10px;
+    border-radius: 10px;
+    overflow-x: auto;
+    direction: ltr;
+    text-align: left;
+}
+
+/* مؤشر الكتابة */
+.typing-indicator {
+    opacity: 0.7;
+}
+
+.typing span {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #a0a8c0;
+    margin: 0 3px;
+    animation: typing 1.4s infinite;
+}
+
+.typing span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes typing {
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.6;
+    }
+    30% {
+        transform: translateY(-10px);
+        opacity: 1;
+    }
+}
+
+/* ========== منطقة الإدخال ========== */
+.input-area {
+    padding: 20px 0;
+    background: linear-gradient(to top, #0a0f1f, transparent);
+}
+
+.input-wrapper {
+    display: flex;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    padding: 5px 5px 5px 20px;
+    transition: all 0.3s ease;
+}
+
+.input-wrapper:focus-within {
+    border-color: #667eea;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+}
+
+textarea {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #e5e9f0;
+    font-size: 1rem;
+    padding: 15px 0;
+    resize: none;
+    max-height: 150px;
+    font-family: 'Tajawal', sans-serif;
+    line-height: 1.5;
+}
+
+textarea::placeholder {
+    color: #a0a8c0;
+    transition: color 0.3s ease;
+}
+
+textarea:focus::placeholder {
+    color: #667eea;
+}
+
+.send-btn {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border: none;
+    color: white;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.send-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.send-btn:hover::before {
+    width: 100px;
+    height: 100px;
+}
+
+.send-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.5);
+}
+
+.send-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.send-btn:disabled::before {
+    display: none;
+}
+
+/* أزرار إضافية */
+.extra-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    justify-content: center;
+}
+
+.extra-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #a0a8c0;
+    padding: 8px 15px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.extra-btn:hover {
+    background: rgba(102, 126, 234, 0.2);
+    color: #667eea;
+    border-color: #667eea;
+    transform: translateY(-2px);
+}
+
+.extra-btn i {
+    font-size: 0.9rem;
+}
+
+.disclaimer {
+    text-align: center;
+    margin-top: 15px;
+    color: #a0a8c0;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.disclaimer i {
+    color: #48bb78;
+    margin-left: 5px;
+}
+
+.disclaimer .api-badge {
+    background: rgba(102, 126, 234, 0.2);
+    padding: 2px 10px;
+    border-radius: 50px;
+    color: #667eea;
+}
+
+/* ========== نافذة إعدادات API ========== */
+.api-settings {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 10px;
+    padding: 15px;
+    width: 300px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transform: translateY(calc(100% + 20px));
+    transition: transform 0.3s ease;
+    z-index: 1000;
+}
+
+.api-settings.show {
+    transform: translateY(0);
+}
+
+.api-settings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    color: #0a0f1f;
+}
+
+.api-settings-header h3 {
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.close-settings {
+    background: none;
+    border: none;
+    color: #a0a8c0;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+}
+
+.close-settings:hover {
+    color: #f56565;
+}
+
+.api-input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    font-family: monospace;
+    direction: ltr;
+}
+
+.api-select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    background: white;
+}
+
+.save-api-btn {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.save-api-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.toggle-settings {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    transition: all 0.3s ease;
+    z-index: 999;
+}
+
+.toggle-settings:hover {
+    transform: rotate(90deg);
+}
+
+/* ========== التصميم المتجاوب ========== */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .logo-text {
+        font-size: 2.2rem;
+    }
+    
+    .logo-icon {
+        width: 55px;
+        height: 55px;
+        font-size: 28px;
+    }
+    
+    .tagline {
+        font-size: 1rem;
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .message {
+        max-width: 90%;
+        font-size: 0.95rem;
+        padding: 12px 15px;
+    }
+    
+    .avatar {
+        width: 45px;
+        height: 45px;
+        font-size: 20px;
+    }
+    
+    .extra-buttons {
+        flex-wrap: wrap;
+    }
+    
+    .extra-btn {
+        padding: 6px 12px;
+        font-size: 0.85rem;
+    }
+    
+    .api-settings {
+        width: 280px;
+        left: 10px;
+        bottom: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo-text {
+        font-size: 1.8rem;
+    }
+    
+    .logo-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 22px;
+    }
+    
+    .tagline {
+        font-size: 0.9rem;
+    }
+    
+    .message {
+        max-width: 95%;
+        padding: 10px 12px;
+    }
+    
+    .input-wrapper {
+        padding: 3px 3px 3px 12px;
+    }
+    
+    textarea {
+        font-size: 0.9rem;
+        padding: 12px 0;
+    }
+    
+    .send-btn {
+        width: 48px;
+        height: 48px;
+        font-size: 1.1rem;
+    }
+    
+    .extra-btn span {
+        display: none;
+    }
+    
+    .extra-btn i {
+        font-size: 1.1rem;
+        margin: 0;
+    }
+    
+    .disclaimer {
+        flex-direction: column;
+        gap: 5px;
+        font-size: 0.8rem;
+    }
+    
+    .toggle-settings {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+        bottom: 10px;
+        left: 10px;
+    }
+    
+    .api-settings {
+        width: calc(100% - 20px);
+        left: 10px;
+        bottom: 60px;
+    }
+}
+
+/* ========== شريط التمرير المخصص ========== */
+.chat-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.chat-container::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+.chat-container::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 10px;
+}
+
+.chat-container::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #764ba2, #667eea);
+}
+
+/* ========== تأثيرات إضافية ========== */
+.glow {
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px #667eea, 0 0 20px #764ba2;
+    }
+    to {
+        text-shadow: 0 0 20px #667eea, 0 0 40px #764ba2;
+    }
+}
+
+/* رسائل النظام */
+.system-message {
+    text-align: center;
+    margin: 10px 0;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    color: #a0a8c0;
+    font-size: 0.9rem;
+}
+
+.system-message i {
+    margin: 0 5px;
+}
+
+/* تحميل المزيد */
+.load-more {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.load-more-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #a0a8c0;
+    padding: 10px 30px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.load-more-btn:hover {
+    background: rgba(102, 126, 234, 0.2);
+    color: #667eea;
+    border-color: #667eea;
+}
+
+/* تنسيق الروابط */
+.message a {
+    color: #667eea;
+    text-decoration: none;
+    border-bottom: 1px dashed #667eea;
+}
+
+.message a:hover {
+    color: #764ba2;
+    border-bottom-style: solid;
+}
+
+/* تنسيق القوائم */
+.message ul, .message ol {
+    margin: 10px 0;
+    padding-right: 20px;
+}
+
+.message li {
+    margin: 5px 0;
+}
+
+/* تنسيق الجداول */
+.message table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+}
+
+.message th, .message td {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 8px;
+    text-align: right;
+}
+
+.message th {
+    background: rgba(102, 126, 234, 0.2);
+}

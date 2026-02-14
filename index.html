@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Quava GPT - الذكاء الاصطناعي الدقيق</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Meta tags -->
+    <meta name="description" content="Quava GPT - الذكاء الاصطناعي الدقيق للإجابة على جميع الأسئلة">
+    <meta name="keywords" content="ذكاء اصطناعي, Quava, GPT, مساعد ذكي">
+    <meta name="author" content="Quava AI">
+</head>
+<body>
+    <!-- خلفية متحركة -->
+    <div class="gradient-bg"></div>
+    
+    <div class="container">
+        <!-- ========== الهيدر ========== -->
+        <header class="header">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h1 class="logo-text">Quava <span>GPT</span></h1>
+            </div>
+            
+            <p class="tagline">
+                <i class="fas fa-microchip"></i>
+                الذكاء الاصطناعي الدقيق
+                <i class="fas fa-check-circle" style="color: #48bb78;"></i>
+            </p>
+            
+            <!-- مؤشر حالة API -->
+            <div class="api-status" id="apiStatus">
+                <i class="fas fa-wifi"></i>
+                <span>API متصل</span>
+            </div>
+        </header>
+
+        <!-- ========== منطقة المحادثة ========== -->
+        <main class="chat-container" id="chatContainer">
+            <!-- رسالة الترحيب الأولى (تضاف بواسطة JavaScript) -->
+        </main>
+
+        <!-- ========== منطقة الإدخال ========== -->
+        <div class="input-area">
+            <div class="input-wrapper">
+                <textarea 
+                    id="userInput" 
+                    placeholder="اكتب سؤالك هنا... مثال: ما هي عاصمة فرنسا؟" 
+                    rows="1"
+                    dir="auto"
+                ></textarea>
+                <button id="sendButton" class="send-btn" aria-label="إرسال">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            
+            <!-- أزرار إضافية -->
+            <div class="extra-buttons">
+                <button class="extra-btn" id="resetBtn" title="إعادة ضبط المحادثة">
+                    <i class="fas fa-redo-alt"></i>
+                    <span>إعادة ضبط</span>
+                </button>
+                <button class="extra-btn" id="exportBtn" title="تصدير المحادثة">
+                    <i class="fas fa-download"></i>
+                    <span>تصدير</span>
+                </button>
+                <button class="extra-btn" id="suggestBtn" title="اقتراح سؤال">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>اقتراح</span>
+                </button>
+                <button class="extra-btn" id="themeBtn" title="تغيير السمة">
+                    <i class="fas fa-moon"></i>
+                    <span>السمة</span>
+                </button>
+            </div>
+            
+            <!-- معلومات إضافية -->
+            <div class="disclaimer">
+                <i class="fas fa-robot"></i>
+                <span>Quava GPT | إجابات دقيقة 100% | يدعم API مجاني</span>
+                <span class="api-badge" id="apiBadge">
+                    <i class="fas fa-bolt"></i> بدون مفتاح
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== مؤشر الكتابة (مخفي افتراضياً) ========== -->
+    <div id="typingIndicator" class="message-row bot-message-row typing-indicator" style="display: none;">
+        <div class="avatar bot-avatar">
+            <i class="fas fa-robot"></i>
+        </div>
+        <div class="message bot-message typing">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+    <!-- ========== نافذة اقتراح الأسئلة ========== -->
+    <div class="suggestions-modal" id="suggestionsModal" style="display: none;">
+        <div class="suggestions-content">
+            <div class="suggestions-header">
+                <h3><i class="fas fa-lightbulb"></i> اقتراحات الأسئلة</h3>
+                <button class="close-suggestions" id="closeSuggestions">&times;</button>
+            </div>
+            <div class="suggestions-list" id="suggestionsList">
+                <!-- تضاف بواسطة JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== زر إظهار/إخفاء الإعدادات ========== -->
+    <button class="toggle-settings" id="toggleSettings" title="إعدادات API">
+        <i class="fas fa-cog"></i>
+    </button>
+
+    <!-- ========== نافذة إعدادات API ========== -->
+    <div class="api-settings" id="apiSettings">
+        <div class="api-settings-header">
+            <h3><i class="fas fa-cog"></i> إعدادات API</h3>
+            <button class="close-settings" id="closeSettings">&times;</button>
+        </div>
+        
+        <div class="api-settings-body">
+            <p style="color: #667eea; margin-bottom: 10px; font-size: 0.9rem;">
+                <i class="fas fa-info-circle"></i>
+                يعمل بدون مفتاح API - مجاني تماماً
+            </p>
+            
+            <label style="display: block; margin-bottom: 5px; color: #0a0f1f;">اختر نوع API:</label>
+            <select class="api-select" id="apiType">
+                <option value="free" selected>API مجاني (مدمج)</option>
+                <option value="popcat">PopCat API</option>
+                <option value="delta">Delta API</option>
+                <option value="local">المعرفة المحلية فقط</option>
+            </select>
+            
+            <label style="display: block; margin-bottom: 5px; color: #0a0f1f;">لغة الردود:</label>
+            <select class="api-select" id="apiLanguage">
+                <option value="ar" selected>العربية</option>
+                <option value="en">English</option>
+                <option value="auto">تلقائي</option>
+            </select>
+            
+            <label style="display: block; margin-bottom: 5px; color: #0a0f1f;">حجم الرد:</label>
+            <select class="api-select" id="responseSize">
+                <option value="short">مختصر</option>
+                <option value="medium" selected>متوسط</option>
+                <option value="detailed">مفصل</option>
+            </select>
+            
+            <div style="margin: 15px 0; padding: 10px; background: #f0f4f8; border-radius: 8px;">
+                <p style="color: #0a0f1f; margin-bottom: 5px;">
+                    <i class="fas fa-chart-line"></i>
+                    إحصائيات اليوم:
+                </p>
+                <p style="color: #667eea; font-size: 0.9rem;" id="apiStats">
+                    0 طلب
+                </p>
+            </div>
+            
+            <button class="save-api-btn" id="saveApiSettings">
+                <i class="fas fa-save"></i>
+                حفظ الإعدادات
+            </button>
+        </div>
+    </div>
+
+    <!-- ========== نافذة تصدير المحادثة ========== -->
+    <div class="export-modal" id="exportModal" style="display: none;">
+        <div class="export-content">
+            <div class="export-header">
+                <h3><i class="fas fa-download"></i> تصدير المحادثة</h3>
+                <button class="close-export" id="closeExport">&times;</button>
+            </div>
+            <div class="export-body">
+                <textarea id="exportText" readonly rows="10" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ddd; font-family: monospace; direction: ltr;"></textarea>
+                <div style="display: flex; gap: 10px; margin-top: 15px;">
+                    <button class="save-api-btn" id="copyExport" style="flex: 1;">
+                        <i class="fas fa-copy"></i> نسخ
+                    </button>
+                    <button class="save-api-btn" id="downloadExport" style="flex: 1; background: linear-gradient(135deg, #48bb78, #38a169);">
+                        <i class="fas fa-file-download"></i> تحميل
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== إشعارات Toast ========== -->
+    <div class="toast-notification" id="toast" style="display: none;">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">تم النسخ</span>
+    </div>
+
+    <!-- ========== JavaScript ========== -->
+    <script src="script.js"></script>
+</body>
+</html>
